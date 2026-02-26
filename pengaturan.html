@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Akun</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+        .hidden { display: none !important; }
+        .toggle-switch input:checked + .slider { background-color: #f97316; }
+        .toggle-switch input:checked + .slider:before { transform: translateX(20px); }
+        .slider { background-color: #ccc; cursor: pointer; transition: .4s; }
+        .slider:before { background-color: white; transition: .4s; }
+    </style>
+</head>
+
+<body class="p-4">
+
+    <div id="view-pengaturan-akun" class="fade-in">
+        <div class="flex items-center mb-6">
+            <a href="profile.html" class="p-2 mr-4 text-gray-700 hover:bg-gray-200 rounded-full">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </a>
+            <h1 class="text-xl font-semibold text-gray-800">Pengaturan Akun</h1>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-6 divide-y divide-gray-100">
+            <p class="px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">AKUN & PROFIL</p>
+            <button class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50" onclick="renderEditForm('namaLengkap', 'Edit Nama Lengkap', 'Nama Lengkap', 'text', 'Masukkan nama lengkap Anda')">
+                <span class="text-sm font-medium text-gray-700">Nama Lengkap</span>
+                <div class="flex items-center"><span class="text-sm text-gray-500 mr-2" data-bind="namaLengkap"></span><svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div>
+            </button>
+            <button class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50" onclick="renderEditForm('email', 'Edit Email', 'Alamat Email', 'email', 'Masukkan alamat email baru')">
+                <span class="text-sm font-medium text-gray-700">Email</span>
+                <div class="flex items-center"><span class="text-sm text-gray-500 mr-2" data-bind="email"></span><svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div>
+            </button>
+            <button class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50" onclick="renderEditForm('telepon', 'Edit Nomor Telepon', 'Nomor Telepon', 'tel', 'Contoh: +62 812-...')">
+                <span class="text-sm font-medium text-gray-700">Nomor Telepon</span>
+                <div class="flex items-center"><span class="text-sm text-gray-500 mr-2" data-bind="telepon"></span><svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div>
+            </button>
+            <button class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50" onclick="renderEditForm('lokasi', 'Edit Lokasi', 'Lokasi Anda', 'text', 'Contoh: Jakarta, Indonesia')">
+                <span class="text-sm font-medium text-gray-700">Lokasi</span>
+                <div class="flex items-center"><span class="text-sm text-gray-500 mr-2" data-bind="lokasi"></span><svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div>
+            </button>
+            <button class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50" onclick="renderEditForm('status', 'Edit Status/Peran', 'Status/Peran Anda', 'text', 'Contoh: Pegawai, Mahasiswa, Kontributor')">
+                <span class="text-sm font-medium text-gray-700">Status/Peran</span>
+                <div class="flex items-center"><span class="text-sm text-gray-500 mr-2" data-bind="status"></span><svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div>
+            </button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden divide-y divide-gray-100">
+            <p class="px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">KEAMANAN & PREFERENSI</p>
+            
+            <a href="ganti_sandi.html" class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50">
+                <span class="text-sm font-medium text-gray-700">Ganti Kata Sandi</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+
+            <div class="flex items-center justify-between px-4 py-3">
+                <div>
+                    <span class="text-sm font-medium text-gray-700 block">Notifikasi</span>
+                    <span class="text-xs italic" id="setting-notif-status"></span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer toggle-switch">
+                    <input type="checkbox" id="notif-toggle" class="sr-only peer">
+                    <div class="w-10 h-5 slider rounded-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-dynamic-edit" class="hidden fade-in">
+        </div>
+    
+    <script src="app.js"></script>
+
+</body>
+</html>
